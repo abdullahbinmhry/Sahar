@@ -1,0 +1,14 @@
+*.jks
+*.keystore
+*.p12
+*.pem
+*.idsig
+.env*
+local.properties
+*.class
+/build/
+/tmp/
+/Musahar.apk
+/*.png
+.idea/
+.DS_Store
