@@ -303,6 +303,16 @@ public class Main extends Activity {
   }else label(root,"فات الموعد. اختر مدة أقصر أو غيّر الساعة.",17,gold);
   
  }
+ static final String DEVELOPER_PHONE="+967 778 942 923";
+ void contactDeveloper(){
+  Uri chat=Uri.parse("https://wa.me/"+DEVELOPER_PHONE.replaceAll("[^0-9]",""));
+  for(String app:new String[]{"com.whatsapp","com.whatsapp.w4b",null}){
+   try{
+    startActivity(new Intent(Intent.ACTION_VIEW,chat).setPackage(app));return;
+   }catch(ActivityNotFoundException|SecurityException ignored){}
+  }
+  note("تعذّر فتح واتساب. اضغط مطوّلًا على الرقم لنسخه.");
+ }
  void about(){
   LinearLayout sheet=new LinearLayout(this);sheet.setOrientation(1);sheet.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
   sheet.setGravity(Gravity.CENTER);sheet.setPadding(dp(18),dp(18),dp(18),dp(12));sheet.setBackgroundColor(bg);
@@ -310,6 +320,16 @@ public class Main extends Activity {
   label(sheet,"سَحَر  •  V.0.30.1",21,gold);
   label(sheet,"تم تطوير التطبيق بواسطة",15,muted);
   label(sheet,"Eng. Abdullah Bin Mahry",19,white).setTextDirection(View.TEXT_DIRECTION_LTR);
+  TextView phone=label(sheet,DEVELOPER_PHONE,19,mint);
+  phone.setTextDirection(View.TEXT_DIRECTION_LTR);phone.setMinHeight(dp(48));
+  phone.setContentDescription("فتح محادثة واتساب مع المطوّر "+DEVELOPER_PHONE);
+  Shell.press(phone,card,this::contactDeveloper);
+  phone.setOnLongClickListener(v->{
+   getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("سَحَر",DEVELOPER_PHONE));
+   if(Build.VERSION.SDK_INT<33)note("تم نسخ الرقم");return true;
+  });
+  TextView hint=label(sheet,"اضغط على الرقم للتواصل عبر واتساب",14,mint);
+  hint.setOnClickListener(v->contactDeveloper());
   label(sheet,"مواقيت المنبّه حسب ساعة الجهاز. التاريخ الهجري حسب أم القرى مع إمكانية تصحيح يوم واحد.",14,muted);
   ScrollView holder=new ScrollView(this);holder.addView(sheet);
   new AlertDialog.Builder(this).setView(holder).setNeutralButton("المصادر والتراخيص",(d,i)->sources()).setPositiveButton("إغلاق",null).show();

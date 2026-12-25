@@ -457,6 +457,15 @@ public class Ui{
   intro.frame(1f);Assert.assertEquals(0f,intro.getAlpha(),0.001f);
   a.about();android.app.AlertDialog info=org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
   View infoView=info.getWindow().getDecorView();Assert.assertNotNull(find(infoView,"Eng. Abdullah Bin Mahry"));
+  Assert.assertNotNull(find(infoView,"+967 778 942 923"));shot(infoView,"about13");
+  TextView phone=find(infoView,"+967 778 942 923");
+  Assert.assertTrue(phone.performClick());
+  android.content.Intent chat=Shadows.shadowOf(a).getNextStartedActivity();
+  Assert.assertEquals(android.content.Intent.ACTION_VIEW,chat.getAction());
+  Assert.assertEquals("com.whatsapp",chat.getPackage());
+  Assert.assertEquals("https://wa.me/967778942923",chat.getDataString());
+  Assert.assertTrue(phone.performLongClick());
+  Assert.assertEquals("+967 778 942 923",a.getSystemService(android.content.ClipboardManager.class).getPrimaryClip().getItemAt(0).getText().toString());
   info.dismiss();
   find(a.root,"افتح المصحف").performClick();Assert.assertEquals(1,Shadows.shadowOf(a).getNextStartedActivity().getIntExtra("screen",-1));
   find(a.tabs,"القرآن").performClick();Assert.assertEquals(1,Shadows.shadowOf(a).getNextStartedActivity().getIntExtra("screen",-1));
